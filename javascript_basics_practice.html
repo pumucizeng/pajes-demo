@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript基础知识练习</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .section {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .section h2 {
+            color: #2c5aa0;
+            border-bottom: 2px solid #2c5aa0;
+            padding-bottom: 10px;
+        }
+        .example {
+            background: #f9f9f9;
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 4px solid #2c5aa0;
+        }
+        .output {
+            background: #e8f4e8;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        button {
+            background: #2c5aa0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #1e4177;
+        }
+        pre {
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript基础知识练习</h1>
+
+    <div class="section">
+        <h2>一、变量定义</h2>
+        <div class="example">
+            <h3>1. var, let, const 的使用</h3>
+            <button onclick="testVariables()">运行示例</button>
+            <div id="varOutput" class="output"></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>二、变量类型</h2>
+        <div class="example">
+            <h3>2. 基本数据类型</h3>
+            <button onclick="testDataTypes()">运行示例</button>
+            <div id="typeOutput" class="output"></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>三、表达式</h2>
+        <div class="example">
+            <h3>3. 算术、比较和逻辑表达式</h3>
+            <button onclick="testExpressions()">运行示例</button>
+            <div id="exprOutput" class="output"></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>四、流程控制</h2>
+        <div class="example">
+            <h3>4. 条件语句 (if-else, switch)</h3>
+            <button onclick="testConditionals()">运行示例</button>
+            <div id="condOutput" class="output"></div>
+        </div>
+        <div class="example">
+            <h3>5. 循环语句 (for, while, do-while)</h3>
+            <button onclick="testLoops()">运行示例</button>
+            <div id="loopOutput" class="output"></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>五、函数</h2>
+        <div class="example">
+            <h3>6. 函数的定义和调用</h3>
+            <button onclick="testFunctions()">运行示例</button>
+            <div id="funcOutput" class="output"></div>
+        </div>
+        <div class="example">
+            <h3>7. 箭头函数和匿名函数</h3>
+            <button onclick="testArrowFunctions()">运行示例</button>
+            <div id="arrowOutput" class="output"></div>
+        </div>
+    </div>
+
+    <script>
+        function testVariables() {
+            var output = document.getElementById('varOutput');
+            output.innerHTML = '';
+
+            var name = '张三';
+            let age = 20;
+            const PI = 3.14159;
+
+            output.innerHTML += '<strong>var 变量:</strong> name = ' + name + '<br>';
+            output.innerHTML += '<strong>let 变量:</strong> age = ' + age + '<br>';
+            output.innerHTML += '<strong>const 常量:</strong> PI = ' + PI + '<br>';
+
+            age = 21;
+            output.innerHTML += '<strong>修改 let 变量后:</strong> age = ' + age + '<br>';
+            output.innerHTML += '<strong>const 无法重新赋值</strong><br>';
+
+            var x = 10;
+            var x = 20;
+            output.innerHTML += '<strong>var 可以重复声明:</strong> x = ' + x + '<br>';
+
+            let y = 5;
+            output.innerHTML += '<strong>let 块级作用域示例:</strong><br>';
+            {
+                let y = 10;
+                output.innerHTML += '块内: y = ' + y + '<br>';
+            }
+            output.innerHTML += '块外: y = ' + y + '<br>';
+        }
+
+        function testDataTypes() {
+            var output = document.getElementById('typeOutput');
+            output.innerHTML = '';
+
+            var num = 42;
+            var str = "Hello";
+            var bool = true;
+            var arr = [1, 2, 3];
+            var obj = {name: "李四", age: 22};
+            var und = undefined;
+            var nul = null;
+
+            output.innerHTML += '<strong>数值型:</strong> ' + num + ' (typeof: ' + typeof num + ')<br>';
+            output.innerHTML += '<strong>字符串:</strong> ' + str + ' (typeof: ' + typeof str + ')<br>';
+            output.innerHTML += '<strong>布尔型:</strong> ' + bool + ' (typeof: ' + typeof bool + ')<br>';
+            output.innerElement = output.innerHTML += '<strong>数组:</strong> [' + arr + '] (typeof: ' + typeof arr + ')<br>';
+            output.innerHTML += '<strong>对象:</strong> {name: "' + obj.name + '", age: ' + obj.age + '} (typeof: ' + typeof obj + ')<br>';
+            output.innerHTML += '<strong>未定义:</strong> ' + und + ' (typeof: ' + typeof und + ')<br>';
+            output.innerHTML += '<strong>空值:</strong> ' + nul + ' (typeof: ' + typeof nul + ')<br>';
+
+            output.innerHTML += '<br><strong>类型转换示例:</strong><br>';
+            output.innerHTML += 'String(123) = ' + String(123) + '<br>';
+            output.innerHTML += 'Number("456") = ' + Number("456") + '<br>';
+            output.innerHTML += 'Boolean(1) = ' + Boolean(1) + ', Boolean(0) = ' + Boolean(0) + '<br>';
+        }
+
+        function testExpressions() {
+            var output = document.getElementById('exprOutput');
+            output.innerHTML = '';
+
+            var a = 10, b = 3;
+
+            output.innerHTML += '<strong>算术运算符:</strong><br>';
+            output.innerHTML += a + ' + ' + b + ' = ' + (a + b) + '<br>';
+            output.innerHTML += a + ' - ' + b + ' = ' + (a - b) + '<br>';
+            output.innerHTML += a + ' * ' + b + ' = ' + (a * b) + '<br>';
+            output.innerHTML += a + ' / ' + b + ' = ' + (a / b) + '<br>';
+            output.innerHTML += a + ' % ' + b + ' = ' + (a % b) + '<br>';
+
+            output.innerHTML += '<br><strong>比较运算符:</strong><br>';
+            output.innerHTML += a + ' == ' + b + ' : ' + (a == b) + ' (松散相等)<br>';
+            output.innerHTML += a + ' === ' + b + ' : ' + (a === b) + ' (严格相等)<br>';
+            output.innerHTML += a + ' != ' + b + ' : ' + (a != b) + '<br>';
+            output.innerHTML += a + ' > ' + b + ' : ' + (a > b) + '<br>';
+
+            output.innerHTML += '<br><strong>逻辑运算符:</strong><br>';
+            var x = true, y = false;
+            output.innerHTML += x + ' && ' + y + ' : ' + (x && y) + '<br>';
+            output.innerHTML += x + ' || ' + y + ' : ' + (x || y) + '<br>';
+            output.innerHTML += '!' + x + ' : ' + (!x) + '<br>';
+
+            output.innerHTML += '<br><strong>三元运算符:</strong><br>';
+            var age = 18;
+            var result = age >= 18 ? '成年' : '未成年';
+            output.innerHTML += 'age(' + age + ') >= 18 ? "成年" : "未成年" = ' + result + '<br>';
+        }
+
+        function testConditionals() {
+            var output = document.getElementById('condOutput');
+            output.innerHTML = '';
+
+            var score = 85;
+            output.innerHTML += '<strong>if-else 条件判断:</strong><br>';
+            output.innerHTML += '分数: ' + score + '<br>';
+
+            if (score >= 90) {
+                output.innerHTML += '等级: A<br>';
+            } else if (score >= 80) {
+                output.innerHTML += '等级: B<br>';
+            } else if (score >= 60) {
+                output.innerHTML += '等级: C<br>';
+            } else {
+                output.innerHTML += '等级: D (不及格)<br>';
+            }
+
+            output.innerHTML += '<br><strong>switch 语句:</strong><br>';
+            var day = 3;
+            output.innerHTML += 'day = ' + day + '<br>';
+            switch(day) {
+                case 1:
+                    output.innerHTML += '今天是星期一<br>';
+                    break;
+                case 2:
+                    output.innerHTML += '今天是星期二<br>';
+                    break;
+                case 3:
+                    output.innerHTML += '今天是星期三<br>';
+                    break;
+                default:
+                    output.innerHTML += '其他日子<br>';
+            }
+        }
+
+        function testLoops() {
+            var output = document.getElementById('loopOutput');
+            output.innerHTML = '';
+
+            output.innerHTML += '<strong>for 循环:</strong><br>';
+            var forResult = '';
+            for (var i = 1; i <= 5; i++) {
+                forResult += i + ' ';
+            }
+            output.innerHTML += '1到5: ' + forResult + '<br>';
+
+            output.innerHTML += '<br><strong>for...of 循环:</strong><br>';
+            var fruits = ['苹果', '香蕉', '橙子'];
+            var fruitResult = '';
+            for (var fruit of fruits) {
+                fruitResult += fruit + ' ';
+            }
+            output.innerHTML += '水果: ' + fruitResult + '<br>';
+
+            output.innerHTML += '<br><strong>while 循环:</strong><br>';
+            var count = 0;
+            var whileResult = '';
+            while (count < 3) {
+                whileResult += '数: ' + count + ' ';
+                count++;
+            }
+            output.innerHTML += whileResult + '<br>';
+
+            output.innerHTML += '<br><strong>do-while 循环:</strong><br>';
+            var num = 0;
+            var doResult = '';
+            do {
+                doResult += num + ' ';
+                num++;
+            } while (num < 3);
+            output.innerHTML += doResult + '<br>';
+
+            output.innerHTML += '<br><strong>break 和 continue:</strong><br>';
+            var breakResult = '';
+            for (var j = 0; j < 5; j++) {
+                if (j === 2) continue;
+                if (j === 4) break;
+                breakResult += j + ' ';
+            }
+            output.innerHTML += '跳过2，3，停在4: ' + breakResult + '<br>';
+        }
+
+        function testFunctions() {
+            var output = document.getElementById('funcOutput');
+            output.innerHTML = '';
+
+            function add(a, b) {
+                return a + b;
+            }
+            output.innerHTML += '<strong>普通函数:</strong><br>';
+            output.innerHTML += 'add(3, 5) = ' + add(3, 5) + '<br>';
+
+            function greet(name, greeting) {
+                greeting = greeting || '你好';
+                return greeting + '，' + name + '！';
+            }
+            output.innerHTML += '<br><strong>带默认参数的函数:</strong><br>';
+            output.innerHTML += 'greet("小明") = ' + greet("小明") + '<br>';
+            output.innerHTML += 'greet("小红", "Hello") = ' + greet("小红", "Hello") + '<br>';
+
+            function factorial(n) {
+                if (n <= 1) return 1;
+                return n * factorial(n - 1);
+            }
+            output.innerHTML += '<br><strong>递归函数:</strong><br>';
+            output.innerHTML += 'factorial(5) = ' + factorial(5) + '<br>';
+
+            function sumAll() {
+                var total = 0;
+                for (var i = 0; i < arguments.length; i++) {
+                    total += arguments[i];
+                }
+                return total;
+            }
+            output.innerHTML += '<br><strong>arguments 对象:</strong><br>';
+            output.innerHTML += 'sumAll(1, 2, 3, 4, 5) = ' + sumAll(1, 2, 3, 4, 5) + '<br>';
+        }
+
+        function testArrowFunctions() {
+            var output = document.getElementById('arrowOutput');
+            output.innerHTML = '';
+
+            var multiply = (a, b) => a * b;
+            output.innerHTML += '<strong>箭头函数:</strong><br>';
+            output.innerHTML += 'multiply(4, 5) = ' + multiply(4, 5) + '<br>';
+
+            var square = x => x * x;
+            output.innerHTML += '<br><strong>单参数箭头函数:</strong><br>';
+            output.innerHTML += 'square(6) = ' + square(6) + '<br>';
+
+            var greetArrow = (name) => {
+                var msg = '欢迎';
+                return msg + ' ' + name;
+            };
+            output.innerHTML += '<br><strong>多行箭头函数:</strong><br>';
+            output.innerHTML += 'greetArrow("同学") = ' + greetArrow("同学") + '<br>';
+
+            var numbers = [5, 2, 8, 1, 9];
+            var sorted = numbers.sort((a, b) => a - b);
+            output.innerHTML += '<br><strong>箭头函数作为回调:</strong><br>';
+            output.innerHTML += '排序 [5,2,8,1,9]: ' + sorted.join(', ') + '<br>';
+
+            output.innerHTML += '<br><strong>匿名函数:</strong><br>';
+            var factorialAnon = function(n) {
+                if (n <= 1) return 1;
+                return n * arguments.callee(n - 1);
+            };
+            output.innerHTML += 'factorialAnon(4) = ' + factorialAnon(4) + '<br>';
+        }
+    </script>
+</body>
+</html>
